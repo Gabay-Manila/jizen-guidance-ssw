@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pre-Arrival Guidance for SSW. | 社会福祉法人 宝寿会</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#EFEAE0;--card:#F7F4EE;--deep:#E3DDD1;--ink:#2B2926;--mango:#E08A34;--cala:#2E8B76;--hib:#D9637A;--ban:#E0B23A}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{background:var(--cream);color:var(--ink);font-family:'Zen Kaku Gothic New','Hiragino Sans','Noto Sans JP','Meiryo',system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+h1,h2,.num strong,.big strong{font-family:'Shippori Mincho','Yu Mincho','Hiragino Mincho ProN',serif}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:8px 16px;border-bottom:2px solid var(--ink);background:var(--card)}
+.hl{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:700}
+.badge{background:var(--ink);color:var(--cream);padding:2px 10px;border-radius:99px;width:max-content}
+#prog{color:var(--mango);font-weight:900;font-size:13px}
+.ttl{flex:1;min-width:220px}h1{font-size:clamp(18px,3vw,28px);line-height:1.1}#sub{font-size:12px;opacity:.75}
+.hr{display:flex;gap:8px;align-items:center}
+button,.btn{font:inherit;font-weight:700;font-size:13px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s}
+button:hover,.btn:hover{background:var(--deep)}
+.seg{display:flex}.seg button{border-radius:0;padding:5px 12px}.seg button:first-child{border-radius:99px 0 0 99px}.seg button:last-child{border-radius:0 99px 99px 0;border-left:0}.seg .on{background:var(--ink);color:var(--cream)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1.3fr 1fr;gap:14px;padding:12px 16px}
+.stage{--c:var(--mango);display:flex;flex-direction:column;gap:8px;min-height:0;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--c);padding:14px 16px;overflow:hidden}
+.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.stp{background:var(--c);color:#fff;font-weight:900;font-size:12px;padding:2px 10px;border-radius:99px;letter-spacing:.06em}.sh h2{font-size:clamp(18px,2.4vw,26px)}
+.viz{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:auto}.viz svg{width:100%;height:auto;max-height:42vh}
+.cap{font-size:clamp(13px,1.5vw,15px);line-height:1.65;background:var(--deep);border-radius:10px;padding:8px 12px;border-left:5px solid var(--c)}
+.bar{height:5px;background:var(--deep);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);animation:fill 4.5s linear forwards}.bar.off i{animation-play-state:paused}
+@keyframes fill{from{width:0}to{width:100%}}
+#list{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px;overflow-y:auto;min-height:0}
+#list li{padding:5px 10px;border-left:5px solid transparent;opacity:.45;cursor:pointer;border-radius:0 8px 8px 0;transition:.25s}
+#list li.on{opacity:1;border-color:var(--c);background:var(--card)}#list b{font-size:11px;letter-spacing:.06em;color:var(--c)}#list strong{display:block;font-size:14px;line-height:1.3}#list span{font-size:12px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 16px;border-top:2px solid var(--ink);background:var(--card)}
+.fl,.fr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.motto{font-weight:900;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:#fff8;border:2px solid var(--ink);border-top:6px solid var(--c);border-radius:10px;padding:8px 4px;text-align:center;display:flex;flex-direction:column;gap:2px;font-size:clamp(11px,1.3vw,13px);font-weight:700}.tile span{font-size:clamp(22px,3vw,32px)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.num{border:2px solid var(--ink);border-top:7px solid var(--c);border-radius:10px;background:#fff8;padding:6px 10px;display:flex;flex-direction:column}
+.num small{font-weight:700;font-size:12px}.num strong{font-size:clamp(24px,4vw,38px);line-height:1.1}.num em{font-style:normal;font-size:12px;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:var(--deep);border:1.5px solid var(--ink);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}.chip.w{background:var(--hib);color:#fff;border-color:var(--hib)}
+.flowrow{display:flex;align-items:stretch;justify-content:center;gap:4px;flex-wrap:wrap}
+.fs{flex:1;min-width:84px;text-align:center;background:#fff8;border:2px solid var(--ink);border-radius:10px;padding:8px 4px;font-size:12px;font-weight:700}.fs span{display:block;font-size:28px}.ar{align-self:center;font-size:20px;color:var(--c)}
+.warn{background:var(--hib);color:#fff;border-radius:10px;padding:6px 12px;font-weight:900;text-align:center;font-size:14px}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.big strong{font-size:clamp(40px,7vw,64px);color:var(--c);line-height:1}.big span{font-weight:700}
+.pb label{font-size:12px;font-weight:700}.track{position:relative;height:24px;background:var(--deep);border:2px solid var(--ink);border-radius:99px;overflow:hidden}.track i{display:block;height:100%;background:var(--cala);animation:wid 1.2s .3s both}.track span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff}
+.ins{display:flex;align-items:center;gap:14px}.ins svg{width:42%;max-width:190px;max-height:none}.ins .nums{flex:1;grid-template-columns:1fr}
+.pop{animation:pop .5s both;animation-delay:calc(var(--i,0)*.08s)}@keyframes pop{from{opacity:0;transform:scale(.8) translateY(8px)}}
+.grow{transform-box:fill-box;transform-origin:left;animation:grow .7s both;animation-delay:calc(var(--i,0)*.1s)}@keyframes grow{from{transform:scaleX(0)}}
+.flow{stroke-dasharray:6 6;animation:fl 1s linear infinite}@keyframes fl{to{stroke-dashoffset:-12}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 1.8s ease-out infinite}@keyframes ring{from{transform:scale(1);opacity:.6}to{transform:scale(2.2);opacity:0}}
+.arc{animation:arc 1.2s both}@keyframes arc{from{stroke-dasharray:0 100}}@keyframes wid{from{width:0}}
+@media(max-width:820px){body{overflow:auto;height:auto;min-height:100dvh}main{grid-template-columns:1fr}.stage{min-height:72vh}#list{overflow:visible}footer{position:sticky;bottom:0}.grid{grid-template-columns:repeat(2,1fr)}.ins{flex-direction:column}.ins svg{width:60%}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style></head><body>
+<header>
+<div class="hl"><span class="badge">社会福祉法人 宝寿会 × HAKBANG</span><span id="prog"></span></div>
+<div class="ttl"><h1>Pre-Arrival Guidance for SSW.</h1><p id="sub"></p></div>
+<div class="hr"><div class="seg"><button data-l="ja" class="on">日本語</button><button data-l="en">EN</button></div><button id="snd"></button></div>
+</header>
+<main><section class="stage" id="stage"></section><ol id="list"></ol></main>
+<footer>
+<div class="fl"><span class="motto">わかりやすい ・ 見やすい ・ 伝わる</span><a class="btn" id="more" href="https://jizen-guidance-ssw.vercel.app/" target="_blank" rel="noopener"></a></div>
+<div class="fr"><button id="prev"></button><button id="play"></button><button id="next"></button></div>
+</footer>
+<script>
+const GUIDANCE_STEPS=[
+{c:'#E08A34',type:'grid',
+ ja:{t:'従事する業務内容',k:'身体介護から夜勤見守りまで介護業務全般',d:'食事・入浴・排泄の身体介護、移動・移乗介助、居室清掃・洗濯、レクリエーション、介護記録、夜勤見守りまで介護業務全般を担当します。'},
+ en:{t:'Scope of Duties',k:'Full range of care duties',d:'Full nursing care duties: meals, bathing, toileting, mobility/transfers, room cleaning/laundry, recreation, care records, and night shift monitoring.'},
+ v:{items:[['🍽️','食事介助','Meals'],['🛁','入浴介助','Bathing'],['🚻','排泄介助','Toileting'],['♿','移動・移乗','Mobility'],['🧺','清掃・洗濯','Cleaning / Laundry'],['🎈','レクリエーション','Recreation'],['📝','介護記録','Care records'],['🌙','夜勤見守り','Night watch']]}},
+{c:'#2E8B76',type:'nums',
+ ja:{t:'賃金・諸手当・賞与',k:'時給1,360円・夜勤7,000円・賞与年2回',d:'基本賃金 <b>1,360円/時間</b>、残業 <b>+340円/時間</b>、夜勤手当 <b>7,000円/回</b>、賞与 <b>50,000円/半年（6月・12月）</b>。日曜手当（+30円/h）・年末年始手当（+500円/h）も支給。'},
+ en:{t:'Wages & Bonus',k:'¥1,360/hr · Night ¥7,000 · Bonus 2×/yr',d:'Base wage <b>¥1,360/hr</b>, overtime <b>+¥340/hr</b>, night shift <b>+¥7,000/shift</b>, bonus <b>¥50,000 semi-annually (Jun & Dec)</b>, plus Sunday & New Year allowances.'},
+ v:{items:[['1,360',['円/時間','¥ / hr'],['基本賃金','Base wage'],'#E08A34'],['+340',['円/時間','¥ / hr'],['残業','Overtime'],'#2E8B76'],['7,000',['円/回','¥ / shift'],['夜勤手当','Night shift'],'#D9637A'],['50,000 ×2',['円/半年','¥ / half-year'],['賞与（6月・12月）','Bonus (Jun & Dec)'],'#E0B23A']],
+ chips:[['☀️ 日曜手当 +30円/h','☀️ Sunday +¥30/h'],['🎍 年末年始手当 +500円/h','🎍 New Year +¥500/h']]}},
+{c:'#D9637A',type:'shifts',
+ ja:{t:'労働時間・シフト・休暇',k:'1日8時間・週休2日・誕生日休暇あり',d:'1日8時間・週5日勤務（早番7:00〜夜勤16:30-翌9:30の5シフト制）。週休2日、有給休暇（6ヶ月後10日〜5年目14日）に加え<b>誕生日休暇（1日）</b>あり。'},
+ en:{t:'Hours, Shifts & Leave',k:'8 hrs/day · 2 days off · Birthday leave',d:'8 hrs/day, 5 days/week (5 shift patterns A–E). 2 days off/week, paid annual leave (10–14 days/yr after 6 mos) plus <b>1 extra Birthday Leave day</b>.'},
+ v:{chips:[['🕒 1日8時間・週5日','🕒 8 hrs/day · 5 days/wk'],['🛌 週休2日','🛌 2 days off/wk'],['🏖️ 有給 10〜14日/年','🏖️ Paid leave 10–14 days/yr'],['🎂 誕生日休暇 +1日','🎂 Birthday leave +1 day']]}},
+{c:'#E0B23A',type:'map',
+ ja:{t:'勤務地・3施設',k:'兵庫・滋賀の3施設',d:'兵庫県と滋賀県の3施設で勤務します。①うぐいす荘（兵庫県神河町） ②夢の里（兵庫県姫路市） ③漫遊の郷（滋賀県近江八幡市）。'},
+ en:{t:'Work Locations',k:'3 facilities in Hyogo & Shiga',d:'3 care facilities in Hyogo & Shiga: (1) Uguisu-so (Kamikawa, Hyogo), (2) Yume-no-Sato (Himeji, Hyogo), (3) Manyu-no-Sato (Omihachiman, Shiga).'},
+ v:{items:[['うぐいす荘','Uguisu-so','兵庫県神河町','Kamikawa, Hyogo'],['夢の里','Yume-no-Sato','兵庫県姫路市','Himeji, Hyogo'],['漫遊の郷','Manyu-no-Sato','滋賀県近江八幡市','Omihachiman, Shiga']]}},
+{c:'#E08A34',type:'career',
+ ja:{t:'雇用契約とキャリアパス',k:'最長5年／国家試験合格で正社員',d:'1年更新で最長5年間就労。<b>介護福祉士国家試験に合格すると無期限の正社員に登用</b>。保証金・違約金は一切ゼロ（他社アルバイトは禁止）。'},
+ en:{t:'Contract & Career Path',k:'Up to 5 yrs / permanent after exam',d:'1-year renewable contract up to 5 years. <b>Promoted to permanent full-time staff upon passing National Care Worker Exam.</b> Zero deposits/penalties.'},
+ v:{t1:['1年更新 × 最長5年','1-year renewable × up to 5 years'],t2:['介護福祉士国家試験に合格 → 無期限の正社員','Pass the National Care Worker Exam → permanent staff'],ok:['合格','Pass'],perm:['正社員','Permanent'],
+ chips:[['💴 保証金・違約金 ゼロ','💴 Zero deposits / penalties'],['🚫 他社アルバイト禁止','🚫 No side jobs']]}},
+{c:'#2E8B76',type:'housing',
+ ja:{t:'宝寿会の生活サポート ①（来日・住居）',k:'航空券・送迎・個室寮（家賃上限15,000円）',d:'マニラ→関空の往路航空券と空港送迎を法人が負担。<b>家電・寝具付きの個室寮を用意し、家賃の個人負担は上限15,000円/月</b>。公的手続きも支援。'},
+ en:{t:'Arrival & Housing Support',k:'Flight, pick-up, dorm (rent cap ¥15,000)',d:'One-way flight from Manila & KIX airport pick-up covered. <b>Private dorm room with free appliances/bedding (rent capped at ¥15,000/mo).</b> Admin support included.'},
+ v:{n:[['🛫',['マニラ','Manila']],['✈️',['関西空港','KIX']],['🏠',['個室寮','Dorm']]],a1:['航空券 法人負担','Flight covered'],a2:['空港送迎','Pick-up'],rent:['家賃 個人負担 上限 15,000円/月','Your rent: max ¥15,000 / month'],
+ chips:[['🛋️ 家電・寝具 無償','🛋️ Free appliances & bedding'],['🚪 1人1部屋の個室','🚪 Private room'],['📄 公的手続きも支援','📄 Admin support']]}},
+{c:'#D9637A',type:'consult',
+ ja:{t:'宝寿会の生活サポート ②（相談・面談）',k:'3ヶ月に1回の面談・随時相談',d:'3ヶ月に1回以上の定期面談を実施。仕事や生活の悩みは施設責任者や本部海外人材支援担当（原 博司）へ対面・電話・LINE・メールで随時相談可能。'},
+ en:{t:'Consultation & Follow-up',k:'Interviews every 3 months · anytime help',d:'Regular follow-up interviews at least every 3 months. Consult facility managers or HQ support staff (Hiroshi Hara) anytime via phone, LINE, or email.'},
+ v:{ctr:['相談窓口','Support'],n:[[70,45,'🗣️',['対面','In person']],[350,45,'📞',['電話','Phone']],[70,150,'💬',['LINE','LINE']],[350,150,'✉️',['メール','Email']]],
+ chips:[['🗓️ 3ヶ月に1回以上の面談','🗓️ Interview every 3+ months'],['👤 窓口：原 博司','👤 Contact: Hiroshi Hara']]}},
+{c:'#E0B23A',type:'insure',
+ ja:{t:'特定技能外国人総合保険',k:'医療費の自己負担30%を補償',d:'病気・ケガによる<b>医療費の自己負担分30%を補償</b>（年額10,350円 / 月863円）。自転車保険もカバー（※虫歯治療や市販薬は対象外）。'},
+ en:{t:'Comprehensive Insurance',k:'Covers 30% of medical costs',d:'Reimburses <b>30% of out-of-pocket medical costs</b> for illness/injury (¥10,350/yr or ¥863/mo). Includes bicycle liability (excludes cavities & OTC drugs).'},
+ v:{lab:['自己負担を補償','reimbursed'],nums:[['10,350',['円/年','¥ / year'],['保険料','Premium'],'#E0B23A'],['863',['円/月','¥ / month'],['月額換算','Monthly'],'#E08A34']],
+ chips:[['🚲 自転車保険もカバー','🚲 Bicycle liability included'],['✕ 虫歯治療','✕ Cavities'],['✕ 市販薬','✕ OTC drugs']]}},
+{c:'#2E8B76',type:'claim',
+ ja:{t:'医療費請求の重要ルール',k:'領収書を必ず保管→施設事務へ提出',d:'病院で受診したら<b>領収書を必ず保管して施設事務へ提出</b>してください（領収書なしは補償不可）。請求後2週間〜1ヶ月で口座へ振り込まれます。'},
+ en:{t:'Medical Claim Rules',k:'Keep receipts → submit to admin',d:'<b>Always keep hospital receipts and submit them to facility admin</b> (mandatory for payout). Reimbursed to your bank account within 2 weeks to 1 month.'},
+ v:{s:[['🏥',['受診','Hospital visit']],['🧾',['領収書を保管','Keep the receipt']],['🏢',['施設事務へ提出','Submit to admin']],['🏦',['2週間〜1ヶ月で入金','Paid in 2 wks–1 mo']]],warn:['⚠ 領収書なし ＝ 補償不可','⚠ No receipt = no payout']}},
+{c:'#E08A34',type:'japany',
+ ja:{t:'オンライン日本語学習「JAPANY」',k:'1,300本以上見放題・半月2時間以上',d:'法人全額負担で<b>1,300本以上の学習動画が見放題</b>。毎半月（1〜15日・16〜月末）で<b>最低2時間以上の学習</b>と、半年に1回のレベルチェック受講がルールです。'},
+ en:{t:'Online Japanese Study "JAPANY"',k:'1,300+ videos · 2 hrs per half-month',d:'Free access to <b>1,300+ Japanese learning videos</b> paid by Hojukai. Rule: study <b>at least 2 hours every half-month</b> and take the semi-annual level check.'},
+ v:{a:['本以上の学習動画が見放題','learning videos, unlimited'],p1:['1日〜15日：2時間以上','1st–15th: at least 2 hrs'],p2:['16日〜月末：2時間以上','16th–end of month: at least 2 hrs'],
+ chips:[['💴 法人が全額負担','💴 Fully paid by Hojukai'],['📈 半年に1回 レベルチェック','📈 Level check every 6 months']]}}
+];
+const UI={ja:{sub:'特定技能生として入職される方への事前ガイダンス（要点ダイジェスト）',prev:'← 前へ',next:'次へ →',pause:'⏸ 一時停止',play:'▶ 自動再生',more:'詳細マニュアル・英語音声版を開く ↗'},
+en:{sub:'Key-point digest for Specified Skilled Workers joining Hojukai',prev:'← Prev',next:'Next →',pause:'⏸ Pause',play:'▶ Auto-play',more:'Open full manual & English audio ↗'}};
+const $=id=>document.getElementById(id),ACC=['#E08A34','#2E8B76','#D9637A','#E0B23A'],N=GUIDANCE_STEPS.length;
+let L='ja',cur=0,playing=true,sound=true,timer=null,ac=null;
+const P=a=>a[L==='ja'?0:1];
+const chips=(a,w)=>`<div class="chips">${a.map((x,i)=>`<span class="chip pop${w&&i?' w':''}" style="--i:${i+4}">${P(x)}</span>`).join('')}</div>`;
+const numBox=(v,off)=>`<div class="nums">${v.items.map((x,i)=>`<div class="num pop" style="--i:${i};--c:${x[3]}"><small>${P(x[2])}</small><strong>${x[0]}</strong><em>${P(x[1])}</em></div>`).join('')}</div>`;
+function chime(){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=437;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.65)}catch(e){}}
+const R={
+grid:v=>`<div class="grid">${v.items.map((x,i)=>`<div class="tile pop" style="--i:${i};--c:${ACC[i%4]}"><span>${x[0]}</span>${P([x[1],x[2]])}</div>`).join('')}</div>`,
+nums:v=>numBox(v)+chips(v.chips),
+shifts:v=>{const cs=['#E08A34','#2E8B76','#D9637A','#E0B23A','#2B2926'],rows=[['A',7,16],['B',9,18],['C',9.5,18.5],['D',10,19],['E',16.5,24,0,9.5]],tt=['7:00–16:00','9:00–18:00','9:30–18:30','10:00–19:00','16:30–9:30 (+1)'];
+let s='<svg viewBox="0 0 420 190" role="img">';
+[0,6,12,18,24].forEach(h=>s+=`<line x1="${30+h*15}" x2="${30+h*15}" y1="20" y2="182" stroke="#2B292633"/><text x="${30+h*15}" y="14" font-size="10" text-anchor="middle" fill="#2B2926">${h}:00</text>`);
+rows.forEach((r,i)=>{const y=26+i*31,bar=(a,b)=>`<rect class="grow" style="--i:${i}" x="${30+a*15}" y="${y}" width="${(b-a)*15}" height="24" rx="6" fill="${cs[i]}"/>`;
+s+=`<text x="10" y="${y+17}" font-weight="800" font-size="13">${r[0]}</text>`+bar(r[1],r[2])+(r[3]!==undefined?bar(r[3],r[4]):'');
+const tx=i==4?30+r[4]*7.5:30+(r[1]+r[2])*7.5;
+s+=`<text x="${tx}" y="${y+16}" font-size="10.5" font-weight="700" text-anchor="middle" fill="${i==3?'#2B2926':'#fff'}">${tt[i]}</text>`});
+s+=`<text x="${30+12*15}" y="186" font-size="9" text-anchor="middle" fill="#2B2926" opacity=".7">${P(['E＝夜勤（翌日朝まで）','E = night shift (until next morning)'])}</text></svg>`;
+return s+chips(v.chips)},
+map:v=>{const pin=[[110,85],[90,155],[312,130]],cs=['#E08A34','#2E8B76','#D9637A'];
+let s=`<svg viewBox="0 0 400 230" role="img"><rect x="14" y="14" width="196" height="200" rx="22" fill="#E3DDD1" stroke="#2B2926" stroke-width="2"/><rect x="250" y="50" width="136" height="164" rx="22" fill="#E3DDD1" stroke="#2B2926" stroke-width="2"/><text x="28" y="36" font-size="12" font-weight="800">${P(['兵庫県','Hyogo'])}</text><text x="264" y="72" font-size="12" font-weight="800">${P(['滋賀県','Shiga'])}</text><path d="M110 85 L90 155 L312 130" fill="none" stroke="#2B2926" stroke-opacity=".5" class="flow"/>`;
+v.items.forEach((x,i)=>{const [px,py]=pin[i],f=P([x[0],x[1]]),c=P([x[2],x[3]]),ax=i<2?px+20:px,ay=i<2?py-2:py+34,an=i<2?'start':'middle';
+s+=`<g class="pop" style="--i:${i}"><circle class="ring" cx="${px}" cy="${py}" r="13" fill="${cs[i]}"/><circle cx="${px}" cy="${py}" r="13" fill="${cs[i]}" stroke="#2B2926" stroke-width="2"/><text x="${px}" y="${py+5}" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">${i+1}</text><text x="${ax}" y="${ay}" font-size="13" font-weight="800" text-anchor="${an}">${f}</text><text x="${ax}" y="${ay+14}" font-size="10" text-anchor="${an}" opacity=".75">${c}</text></g>`});
+return s+'</svg>'},
+career:v=>{let s='<svg viewBox="0 0 420 200" role="img">';
+s+=`<text x="12" y="20" font-size="12" font-weight="800">${P(v.t1)}</text>`;
+for(let i=0;i<5;i++)s+=`<rect class="grow" style="--i:${i}" x="${12+i*58}" y="30" width="52" height="44" rx="8" fill="${i%2?'#2E8B76':'#E08A34'}" stroke="#2B2926" stroke-width="2"/><text x="${38+i*58}" y="57" fill="#fff" font-weight="800" font-size="13" text-anchor="middle">${L==='ja'?(i+1)+'年':'Yr '+(i+1)}</text>`;
+s+=`<line x1="298" y1="52" x2="330" y2="52" stroke="#2B2926" stroke-width="3" class="flow"/><polygon points="330,45 341,52 330,59" fill="#2B2926"/><text x="316" y="44" font-size="10" font-weight="800" text-anchor="middle" fill="#D9637A">${P(v.ok)}</text>
+<rect class="pop" style="--i:6" x="344" y="24" width="68" height="56" rx="10" fill="#D9637A" stroke="#2B2926" stroke-width="2"/><text x="378" y="52" font-size="22" font-weight="900" fill="#fff" text-anchor="middle">∞</text><text x="378" y="71" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">${P(v.perm)}</text>
+<rect class="pop" style="--i:5" x="12" y="100" width="400" height="44" rx="12" fill="#F7F4EE" stroke="#2B2926" stroke-width="2"/><text x="212" y="127" font-size="13" font-weight="800" text-anchor="middle">🎓 ${P(v.t2)}</text></svg>`;
+return s+chips(v.chips,1)},
+housing:v=>{const xs=[50,210,370];let s='<svg viewBox="0 0 420 185" role="img">';
+s+=`<line x1="86" y1="60" x2="174" y2="60" stroke="#2E8B76" stroke-width="3" class="flow"/><line x1="246" y1="60" x2="334" y2="60" stroke="#2E8B76" stroke-width="3" class="flow"/><text x="130" y="48" font-size="10" font-weight="700" text-anchor="middle">${P(v.a1)}</text><text x="290" y="48" font-size="10" font-weight="700" text-anchor="middle">${P(v.a2)}</text>`;
+v.n.forEach((n,i)=>s+=`<g class="pop" style="--i:${i}"><circle cx="${xs[i]}" cy="60" r="32" fill="#F7F4EE" stroke="#2B2926" stroke-width="2"/><text x="${xs[i]}" y="70" font-size="28" text-anchor="middle">${n[0]}</text><text x="${xs[i]}" y="112" font-size="12" font-weight="800" text-anchor="middle">${P(n[1])}</text></g>`);
+s+=`<rect class="grow" x="20" y="130" width="380" height="38" rx="19" fill="#E08A34" stroke="#2B2926" stroke-width="2"/><text x="210" y="154" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">🏠 ${P(v.rent)}</text></svg>`;
+return s+chips(v.chips)},
+consult:v=>{let s='<svg viewBox="0 0 420 210" role="img">';
+v.n.forEach((n,i)=>s+=`<line x1="210" y1="100" x2="${n[0]}" y2="${n[1]}" stroke="#2B2926" stroke-opacity=".5" stroke-width="2" class="flow"/>`);
+s+=`<circle class="ring" cx="210" cy="100" r="42" fill="#2E8B76"/><circle cx="210" cy="100" r="42" fill="#2E8B76" stroke="#2B2926" stroke-width="2"/><text x="210" y="105" font-size="14" font-weight="900" fill="#fff" text-anchor="middle">${P(v.ctr)}</text>`;
+v.n.forEach((n,i)=>s+=`<g class="pop" style="--i:${i}"><circle cx="${n[0]}" cy="${n[1]}" r="27" fill="#F7F4EE" stroke="#2B2926" stroke-width="2"/><text x="${n[0]}" y="${n[1]+9}" font-size="24" text-anchor="middle">${n[2]}</text><text x="${n[0]}" y="${n[1]+44}" font-size="12" font-weight="800" text-anchor="middle">${P(n[3])}</text></g>`);
+return s+'</svg>'+chips(v.chips)},
+insure:v=>`<div class="ins"><svg viewBox="0 0 160 160" role="img"><circle cx="80" cy="80" r="60" fill="none" stroke="#E3DDD1" stroke-width="24"/><circle class="arc" cx="80" cy="80" r="60" fill="none" stroke="#2E8B76" stroke-width="24" pathLength="100" stroke-dasharray="30 100" transform="rotate(-90 80 80)"/><text x="80" y="90" font-size="32" font-weight="900" text-anchor="middle" font-family="Shippori Mincho,serif">30%</text><text x="80" y="108" font-size="10" font-weight="700" text-anchor="middle">${P(v.lab)}</text></svg>${numBox({items:v.nums})}</div>`+chips(v.chips,1),
+claim:v=>`<div class="flowrow">${v.s.map((x,i)=>`<div class="fs pop" style="--i:${i}"><span>${x[0]}</span>${P(x[1])}</div>`+(i<3?'<div class="ar">▶</div>':'')).join('')}</div><div class="warn pop" style="--i:5">${P(v.warn)}</div>`,
+japany:v=>`<div class="big pop"><strong>1,300+</strong><span>🎬 ${P(v.a)}</span></div><div class="pb pop" style="--i:2"><label>${P(v.p1)}</label><div class="track"><i></i><span>≥ 2h</span></div></div><div class="pb pop" style="--i:3"><label>${P(v.p2)}</label><div class="track"><i></i><span>≥ 2h</span></div></div>`+chips(v.chips)
+};
+function render(){const s=GUIDANCE_STEPS[cur],d=s[L],nn=String(cur+1).padStart(2,'0'),u=UI[L];
+document.documentElement.lang=L;$('prog').textContent=nn+' / '+N+' — '+d.t;$('sub').textContent=u.sub;
+$('prev').textContent=u.prev;$('next').textContent=u.next;$('play').textContent=playing?u.pause:u.play;$('more').textContent=u.more;
+$('snd').textContent='♪ 437Hz '+(sound?'ON':'OFF');
+document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+const st=$('stage');st.style.setProperty('--c',s.c);
+st.innerHTML=`<div class="sh"><span class="stp">STEP ${nn}</span><h2>${d.t}</h2></div><div class="viz">${R[s.type](s.v)}</div><p class="cap">${d.d}</p><div class="bar${playing?'':' off'}"><i></i></div>`;
+$('list').innerHTML=GUIDANCE_STEPS.map((x,i)=>`<li data-i="${i}" class="${i===cur?'on':''}" style="--c:${x.c}"><b>STEP ${String(i+1).padStart(2,'0')}</b><strong>${x[L].t}</strong><span>${x[L].k}</span></li>`).join('')}
+function schedule(){clearTimeout(timer);if(playing)timer=setTimeout(()=>go(cur+1),4500)}
+function go(i){cur=(i+N)%N;chime();render();schedule()}
+$('list').onclick=e=>{const li=e.target.closest('li');if(li)go(+li.dataset.i)};
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('play').onclick=()=>{playing=!playing;chime();render();schedule()};
+$('snd').onclick=()=>{sound=!sound;if(sound)chime();$('snd').textContent='♪ 437Hz '+(sound?'ON':'OFF')};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{L=b.dataset.l;chime();render();schedule()});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(e.key===' '&&e.target===document.body){e.preventDefault();$('play').click()}});
+render();schedule();
+</script></body></html>
