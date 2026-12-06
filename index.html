@@ -20,6 +20,7 @@ button:hover,.btn:hover{background:var(--deep)}
 main{flex:1;min-height:0;display:grid;grid-template-columns:1.3fr 1fr;gap:14px;padding:12px 16px}
 .stage{--c:var(--mango);display:flex;flex-direction:column;gap:8px;min-height:0;background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--c);padding:14px 16px;overflow:hidden}
 .sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.stp{background:var(--c);color:#fff;font-weight:900;font-size:12px;padding:2px 10px;border-radius:99px;letter-spacing:.06em}.sh h2{font-size:clamp(18px,2.4vw,26px)}
+.ref{margin-left:auto;font-size:11px;font-weight:700;opacity:.7;white-space:nowrap}
 .viz{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow:auto}.viz svg{width:100%;height:auto;max-height:42vh}
 .cap{font-size:clamp(13px,1.5vw,15px);line-height:1.65;background:var(--deep);border-radius:10px;padding:8px 12px;border-left:5px solid var(--c)}
 .bar{height:5px;background:var(--deep);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);animation:fill 4.5s linear forwards}.bar.off i{animation-play-state:paused}
@@ -60,58 +61,59 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding
 <div class="fr"><button id="prev"></button><button id="play"></button><button id="next"></button></div>
 </footer>
 <script>
+/* r = 詳細版(detail.html)の該当セクションID / n = 章番号表示。詳細版を正本として内容を揃えている */
 const GUIDANCE_STEPS=[
-{c:'#E08A34',type:'grid',
+{c:'#E08A34',type:'grid',r:'s01',n:'1',
  ja:{t:'従事する業務内容',k:'身体介護から夜勤見守りまで介護業務全般',d:'食事・入浴・排泄の身体介護、移動・移乗介助、居室清掃・洗濯、レクリエーション、介護記録、夜勤見守りまで介護業務全般を担当します。'},
  en:{t:'Scope of Duties',k:'Full range of care duties',d:'Full nursing care duties: meals, bathing, toileting, mobility/transfers, room cleaning/laundry, recreation, care records, and night shift monitoring.'},
  v:{items:[['🍽️','食事介助','Meals'],['🛁','入浴介助','Bathing'],['🚻','排泄介助','Toileting'],['♿','移動・移乗','Mobility'],['🧺','清掃・洗濯','Cleaning / Laundry'],['🎈','レクリエーション','Recreation'],['📝','介護記録','Care records'],['🌙','夜勤見守り','Night watch']]}},
-{c:'#2E8B76',type:'nums',
- ja:{t:'賃金・諸手当・賞与',k:'時給1,360円・夜勤7,000円・賞与年2回',d:'基本賃金 <b>1,360円/時間</b>、残業 <b>+340円/時間</b>、夜勤手当 <b>7,000円/回</b>、賞与 <b>50,000円/半年（6月・12月）</b>。日曜手当（+30円/h）・年末年始手当（+500円/h）も支給。'},
- en:{t:'Wages & Bonus',k:'¥1,360/hr · Night ¥7,000 · Bonus 2×/yr',d:'Base wage <b>¥1,360/hr</b>, overtime <b>+¥340/hr</b>, night shift <b>+¥7,000/shift</b>, bonus <b>¥50,000 semi-annually (Jun & Dec)</b>, plus Sunday & New Year allowances.'},
+{c:'#2E8B76',type:'nums',r:'s02',n:'2',
+ ja:{t:'賃金・諸手当・賞与',k:'時給1,360円・夜勤7,000円・賞与年2回',d:'基本賃金 <b>1,360円/時間</b>、残業 <b>+340円/時間</b>、夜勤手当 <b>7,000円/回</b>、賞与 <b>50,000円/半年（6月・12月）</b>。日曜手当・年末年始手当・役職手当・通勤手当も支給されます。'},
+ en:{t:'Wages & Bonus',k:'¥1,360/hr · Night ¥7,000 · Bonus 2×/yr',d:'Base wage <b>¥1,360/hr</b>, overtime <b>+¥340/hr</b>, night shift <b>+¥7,000/shift</b>, bonus <b>¥50,000 semi-annually (Jun & Dec)</b>, plus Sunday, New Year, position and commuting allowances.'},
  v:{items:[['1,360',['円/時間','¥ / hr'],['基本賃金','Base wage'],'#E08A34'],['+340',['円/時間','¥ / hr'],['残業','Overtime'],'#2E8B76'],['7,000',['円/回','¥ / shift'],['夜勤手当','Night shift'],'#D9637A'],['50,000 ×2',['円/半年','¥ / half-year'],['賞与（6月・12月）','Bonus (Jun & Dec)'],'#E0B23A']],
- chips:[['☀️ 日曜手当 +30円/h','☀️ Sunday +¥30/h'],['🎍 年末年始手当 +500円/h','🎍 New Year +¥500/h']]}},
-{c:'#D9637A',type:'shifts',
- ja:{t:'労働時間・シフト・休暇',k:'1日8時間・週休2日・誕生日休暇あり',d:'1日8時間・週5日勤務（早番7:00〜夜勤16:30-翌9:30の5シフト制）。週休2日、有給休暇（6ヶ月後10日〜5年目14日）に加え<b>誕生日休暇（1日）</b>あり。'},
- en:{t:'Hours, Shifts & Leave',k:'8 hrs/day · 2 days off · Birthday leave',d:'8 hrs/day, 5 days/week (5 shift patterns A–E). 2 days off/week, paid annual leave (10–14 days/yr after 6 mos) plus <b>1 extra Birthday Leave day</b>.'},
- v:{chips:[['🕒 1日8時間・週5日','🕒 8 hrs/day · 5 days/wk'],['🛌 週休2日','🛌 2 days off/wk'],['🏖️ 有給 10〜14日/年','🏖️ Paid leave 10–14 days/yr'],['🎂 誕生日休暇 +1日','🎂 Birthday leave +1 day']]}},
-{c:'#E0B23A',type:'map',
- ja:{t:'勤務地・3施設',k:'兵庫・滋賀の3施設',d:'兵庫県と滋賀県の3施設で勤務します。①うぐいす荘（兵庫県神河町） ②夢の里（兵庫県姫路市） ③漫遊の郷（滋賀県近江八幡市）。'},
- en:{t:'Work Locations',k:'3 facilities in Hyogo & Shiga',d:'3 care facilities in Hyogo & Shiga: (1) Uguisu-so (Kamikawa, Hyogo), (2) Yume-no-Sato (Himeji, Hyogo), (3) Manyu-no-Sato (Omihachiman, Shiga).'},
- v:{items:[['うぐいす荘','Uguisu-so','兵庫県神河町','Kamikawa, Hyogo'],['夢の里','Yume-no-Sato','兵庫県姫路市','Himeji, Hyogo'],['漫遊の郷','Manyu-no-Sato','滋賀県近江八幡市','Omihachiman, Shiga']]}},
-{c:'#E08A34',type:'career',
- ja:{t:'雇用契約とキャリアパス',k:'最長5年／国家試験合格で正社員',d:'1年更新で最長5年間就労。<b>介護福祉士国家試験に合格すると無期限の正社員に登用</b>。保証金・違約金は一切ゼロ（他社アルバイトは禁止）。'},
- en:{t:'Contract & Career Path',k:'Up to 5 yrs / permanent after exam',d:'1-year renewable contract up to 5 years. <b>Promoted to permanent full-time staff upon passing National Care Worker Exam.</b> Zero deposits/penalties.'},
+ chips:[['☀️ 日曜手当 +30円/h','☀️ Sunday +¥30/h'],['🎍 年末年始(12/29〜1/3) +500円/h','🎍 Dec 29–Jan 3 +¥500/h'],['🏅 役職手当 +30〜60円/h','🏅 Position +¥30–60/h'],['🚌 通勤手当 45〜180円/日（距離別）','🚌 Commuting ¥45–180/day (by distance)']]}},
+{c:'#D9637A',type:'shifts',r:'s02',n:'2',
+ ja:{t:'労働時間・シフト・休暇',k:'1日8時間・週休2日・誕生月に休暇+1日',d:'原則1日8時間・週5日勤務（1ヶ月単位の変形労働時間制）。早番7:00〜夜勤16:30-翌9:30のA〜E 5シフトで、当月分は前月20日頃に通知。週休2日（曜日はシフトで決定）、有給休暇（就労6ヶ月後10日〜5年目14日）に加え、<b>誕生月に有給の誕生日休暇を1日</b>付与します。'},
+ en:{t:'Hours, Shifts & Leave',k:'8 hrs/day · 2 days off · Birthday-month leave',d:'Standard 8 hrs/day, 5 days/week (1-month variable system), 5 shift patterns A–E; shifts are notified around the 20th of the previous month. 2 days off/week (set by the shift), paid annual leave (10–14 days/yr after 6 mos) plus <b>1 extra paid Birthday Leave day in your birth month</b>.'},
+ v:{chips:[['🕒 1日8時間・週5日','🕒 8 hrs/day · 5 days/wk'],['📅 シフトは前月20日頃に通知','📅 Shifts notified ~20th of prior month'],['🛌 週休2日','🛌 2 days off/wk'],['🏖️ 有給 10〜14日/年','🏖️ Paid leave 10–14 days/yr'],['🎂 誕生月に休暇 +1日','🎂 Birthday-month leave +1 day']]}},
+{c:'#E0B23A',type:'map',r:'s03',n:'3',
+ ja:{t:'勤務地・3施設',k:'兵庫・滋賀の3施設',d:'兵庫県と滋賀県の3施設で勤務します。①うぐいす荘（兵庫県神崎郡神河町） ②夢の里（兵庫県姫路市夢前町） ③漫遊の郷（滋賀県近江八幡市）。'},
+ en:{t:'Work Locations',k:'3 facilities in Hyogo & Shiga',d:'3 care facilities in Hyogo & Shiga: (1) Uguisu-so (Kamikawa-cho, Kanzaki-gun, Hyogo), (2) Yume-no-Sato (Yumesaki-cho, Himeji, Hyogo), (3) Manyu-no-Sato (Omihachiman, Shiga).'},
+ v:{items:[['うぐいす荘','Uguisu-so','兵庫県神河町','Kamikawa, Hyogo'],['夢の里','Yume-no-Sato','兵庫県姫路市夢前町','Yumesaki, Himeji, Hyogo'],['漫遊の郷','Manyu-no-Sato','滋賀県近江八幡市','Omihachiman, Shiga']]}},
+{c:'#E08A34',type:'career',r:'s04',n:'4',
+ ja:{t:'雇用契約とキャリアパス',k:'最長5年／5年以内の国家試験合格で正社員',d:'1年ごとの有期契約を原則毎年更新し、最長5年間就労。<b>5年経過前に介護福祉士国家試験に合格すると、無期限の正社員に登用</b>。保証金・違約金は一切ありません。宝寿会以外でのアルバイトは禁止で、転職には入管の許可が必要です。'},
+ en:{t:'Contract & Career Path',k:'Up to 5 yrs / permanent if exam passed within 5 yrs',d:'1-year contracts, renewed annually in principle, up to 5 years. <b>Pass the National Care Worker Exam before the 5 years end and you are promoted to permanent full-time staff.</b> Zero deposits/penalties. Side jobs are prohibited; changing employers requires Immigration permission.'},
  v:{t1:['1年更新 × 最長5年','1-year renewable × up to 5 years'],t2:['介護福祉士国家試験に合格 → 無期限の正社員','Pass the National Care Worker Exam → permanent staff'],ok:['合格','Pass'],perm:['正社員','Permanent'],
- chips:[['💴 保証金・違約金 ゼロ','💴 Zero deposits / penalties'],['🚫 他社アルバイト禁止','🚫 No side jobs']]}},
-{c:'#2E8B76',type:'housing',
- ja:{t:'宝寿会の生活サポート ①（来日・住居）',k:'航空券・送迎・個室寮（家賃上限15,000円）',d:'マニラ→関空の往路航空券と空港送迎を法人が負担。<b>家電・寝具付きの個室寮を用意し、家賃の個人負担は上限15,000円/月</b>。公的手続きも支援。'},
- en:{t:'Arrival & Housing Support',k:'Flight, pick-up, dorm (rent cap ¥15,000)',d:'One-way flight from Manila & KIX airport pick-up covered. <b>Private dorm room with free appliances/bedding (rent capped at ¥15,000/mo).</b> Admin support included.'},
- v:{n:[['🛫',['マニラ','Manila']],['✈️',['関西空港','KIX']],['🏠',['個室寮','Dorm']]],a1:['航空券 法人負担','Flight covered'],a2:['空港送迎','Pick-up'],rent:['家賃 個人負担 上限 15,000円/月','Your rent: max ¥15,000 / month'],
- chips:[['🛋️ 家電・寝具 無償','🛋️ Free appliances & bedding'],['🚪 1人1部屋の個室','🚪 Private room'],['📄 公的手続きも支援','📄 Admin support']]}},
-{c:'#D9637A',type:'consult',
- ja:{t:'宝寿会の生活サポート ②（相談・面談）',k:'3ヶ月に1回の面談・随時相談',d:'3ヶ月に1回以上の定期面談を実施。仕事や生活の悩みは施設責任者や本部海外人材支援担当（原 博司）へ対面・電話・LINE・メールで随時相談可能。'},
- en:{t:'Consultation & Follow-up',k:'Interviews every 3 months · anytime help',d:'Regular follow-up interviews at least every 3 months. Consult facility managers or HQ support staff (Hiroshi Hara) anytime via phone, LINE, or email.'},
+ chips:[['💴 保証金・違約金 ゼロ','💴 Zero deposits / penalties'],['🚫 他社アルバイト禁止','🚫 No side jobs'],['🔁 転職は入管の許可が必要','🔁 Job change needs Immigration approval']]}},
+{c:'#2E8B76',type:'housing',r:'s05',n:'5',
+ ja:{t:'宝寿会の生活サポート ①（来日・住居）',k:'航空運賃・送迎・寮（個人負担 上限15,000円）',d:'マニラ→関空の往路航空運賃は法人が負担し、入国時は関空から寮まで送迎します。<b>寝室は1人1部屋の個室（台所・風呂・トイレは共用）で、家電・寝具は無償貸与。寮費の個人負担は上限15,000円/月</b>。公的手続きも支援します。'},
+ en:{t:'Arrival & Housing Support',k:'Flight, pick-up, dorm (your rent: max ¥15,000)',d:'Hojukai covers the one-way flight from Manila and provides pick-up from KIX airport to your dorm. <b>Private bedroom for each person (kitchen/bath/toilet shared), free appliances & bedding; your rent is capped at ¥15,000/mo.</b> Admin support included.'},
+ v:{n:[['🛫',['マニラ','Manila']],['✈️',['関西空港','KIX']],['🏠',['寮','Dorm']]],a1:['航空運賃 法人負担','Flight covered'],a2:['入国時 送迎','Arrival pick-up'],rent:['家賃 個人負担 上限 15,000円/月','Your rent: max ¥15,000 / month'],
+ chips:[['🛋️ 家電・寝具 無償貸与','🛋️ Free appliances & bedding'],['🚪 寝室は1人1部屋（台所・風呂・トイレは共用）','🚪 Private bedroom (shared kitchen/bath/toilet)'],['📄 公的手続きも支援','📄 Admin support']]}},
+{c:'#D9637A',type:'consult',r:'s06',n:'6',
+ ja:{t:'宝寿会の生活サポート ②（相談・面談）',k:'3ヶ月に1回以上の面談・随時相談',d:'3ヶ月に1回以上の定期面談を実施。仕事や生活の悩みは、施設責任者・グループリーダー・本部海外人材支援担当（原 博司）へ、対面・電話・LINE・メールで随時相談できます。'},
+ en:{t:'Consultation & Follow-up',k:'Interviews every 3+ months · anytime help',d:'Follow-up interviews at least every 3 months. Consult your facility manager, group leader, or HQ support staff (Hiroshi Hara) anytime in person, by phone, LINE, or email.'},
  v:{ctr:['相談窓口','Support'],n:[[70,45,'🗣️',['対面','In person']],[350,45,'📞',['電話','Phone']],[70,150,'💬',['LINE','LINE']],[350,150,'✉️',['メール','Email']]],
  chips:[['🗓️ 3ヶ月に1回以上の面談','🗓️ Interview every 3+ months'],['👤 窓口：原 博司','👤 Contact: Hiroshi Hara']]}},
-{c:'#E0B23A',type:'insure',
- ja:{t:'特定技能外国人総合保険',k:'医療費の自己負担30%を補償',d:'病気・ケガによる<b>医療費の自己負担分30%を補償</b>（年額10,350円 / 月863円）。自転車保険もカバー（※虫歯治療や市販薬は対象外）。'},
- en:{t:'Comprehensive Insurance',k:'Covers 30% of medical costs',d:'Reimburses <b>30% of out-of-pocket medical costs</b> for illness/injury (¥10,350/yr or ¥863/mo). Includes bicycle liability (excludes cavities & OTC drugs).'},
- v:{lab:['自己負担を補償','reimbursed'],nums:[['10,350',['円/年','¥ / year'],['保険料','Premium'],'#E0B23A'],['863',['円/月','¥ / month'],['月額換算','Monthly'],'#E08A34']],
- chips:[['🚲 自転車保険もカバー','🚲 Bicycle liability included'],['✕ 虫歯治療','✕ Cavities'],['✕ 市販薬','✕ OTC drugs']]}},
-{c:'#2E8B76',type:'claim',
- ja:{t:'医療費請求の重要ルール',k:'領収書を必ず保管→施設事務へ提出',d:'病院で受診したら<b>領収書を必ず保管して施設事務へ提出</b>してください（領収書なしは補償不可）。請求後2週間〜1ヶ月で口座へ振り込まれます。'},
- en:{t:'Medical Claim Rules',k:'Keep receipts → submit to admin',d:'<b>Always keep hospital receipts and submit them to facility admin</b> (mandatory for payout). Reimbursed to your bank account within 2 weeks to 1 month.'},
- v:{s:[['🏥',['受診','Hospital visit']],['🧾',['領収書を保管','Keep the receipt']],['🏢',['施設事務へ提出','Submit to admin']],['🏦',['2週間〜1ヶ月で入金','Paid in 2 wks–1 mo']]],warn:['⚠ 領収書なし ＝ 補償不可','⚠ No receipt = no payout']}},
-{c:'#E08A34',type:'japany',
- ja:{t:'オンライン日本語学習「JAPANY」',k:'1,300本以上見放題・半月2時間以上',d:'法人全額負担で<b>1,300本以上の学習動画が見放題</b>。毎半月（1〜15日・16〜月末）で<b>最低2時間以上の学習</b>と、半年に1回のレベルチェック受講がルールです。'},
- en:{t:'Online Japanese Study "JAPANY"',k:'1,300+ videos · 2 hrs per half-month',d:'Free access to <b>1,300+ Japanese learning videos</b> paid by Hojukai. Rule: study <b>at least 2 hours every half-month</b> and take the semi-annual level check.'},
+{c:'#E0B23A',type:'insure',r:'s07',n:'7',
+ ja:{t:'特定技能外国人総合保険',k:'自己負担額の30%を補償（支払上限あり）',d:'病気・ケガで病院に支払った<b>自己負担額の30%が保険で補償</b>されます（支払上限あり）。保険料は年額10,350円（月863円）。自転車保険への別途加入は不要です。※虫歯・歯槽膿漏の治療、ケンカ・犯罪行為によるケガ・病気、市販薬は対象外。'},
+ en:{t:'Comprehensive Insurance',k:'30% of your out-of-pocket cost (capped)',d:'Reimburses <b>30% of the amount you pay out-of-pocket</b> for illness/injury (subject to payment limits). Premium ¥10,350/yr (¥863/mo). Separate bicycle insurance is not needed. Not covered: cavity/gum-disease treatment, injuries from fights or crimes, OTC drugs.'},
+ v:{lab:['自己負担額の補償','of your own cost'],nums:[['10,350',['円/年','¥ / year'],['保険料','Premium'],'#E0B23A'],['863',['円/月','¥ / month'],['月額換算','Monthly'],'#E08A34']],
+ chips:[['🚲 自転車保険もカバー','🚲 Bicycle liability included'],['✕ 虫歯・歯槽膿漏','✕ Cavities / gum disease'],['✕ ケンカ・犯罪','✕ Fights / crimes'],['✕ 市販薬','✕ OTC drugs']]}},
+{c:'#2E8B76',type:'claim',r:'s08',n:'8',
+ ja:{t:'医療費請求の重要ルール',k:'領収書＋診断書を施設事務へ提出',d:'病院で受診したら<b>領収書を必ず保管し、医師の診断書とあわせて施設事務へ提出</b>してください（領収書がないと補償されません）。請求後2週間〜1ヶ月で口座へ振り込まれます。市販薬は対象外なので、緊急でない薬は医師の処方で購入してください。'},
+ en:{t:'Medical Claim Rules',k:'Receipt + certificate → admin',d:'<b>Always keep hospital receipts and submit them, with a doctor’s medical certificate, to facility admin</b> (no receipt = no payout). Reimbursed to your bank account within 2 weeks to 1 month. OTC drugs are not covered, so get non-emergency medication by prescription.'},
+ v:{s:[['🏥',['受診','Hospital visit']],['🧾',['領収書＋診断書','Receipt + certificate']],['🏢',['施設事務へ提出','Submit to admin']],['🏦',['2週間〜1ヶ月で入金','Paid in 2 wks–1 mo']]],warn:['⚠ 領収書なし ＝ 補償不可','⚠ No receipt = no payout']}},
+{c:'#E08A34',type:'japany',r:'s09',n:'9–10',
+ ja:{t:'オンライン日本語学習「JAPANY」',k:'1,300本以上見放題・半月2時間以上',d:'利用料は法人が全額負担（端末・通信費は自己負担）で、<b>1,300本以上の学習動画が見放題</b>。毎半月（1〜15日・16〜月末）で<b>最低2時間以上の学習</b>と、半年に1回以上のレベルチェック受講がルールです。未達の場合は勧告のうえ、利用停止になることがあります。'},
+ en:{t:'Online Japanese Study "JAPANY"',k:'1,300+ videos · 2 hrs per half-month',d:'Fee fully paid by Hojukai (your device and data costs are yours), with <b>1,300+ learning videos</b>. Rules: study <b>at least 2 hours every half-month</b> and take the level check at least once every 6 months. Falling short leads to warnings and possible suspension.'},
  v:{a:['本以上の学習動画が見放題','learning videos, unlimited'],p1:['1日〜15日：2時間以上','1st–15th: at least 2 hrs'],p2:['16日〜月末：2時間以上','16th–end of month: at least 2 hrs'],
- chips:[['💴 法人が全額負担','💴 Fully paid by Hojukai'],['📈 半年に1回 レベルチェック','📈 Level check every 6 months']]}}
+ chips:[['💴 利用料は法人が全額負担（端末・通信費は自己負担）','💴 Fee paid by Hojukai (device & data are yours)'],['📈 半年に1回以上 レベルチェック（2週間以内に受験）','📈 Level check every 6+ months (2-week window)'],['⚠ 未達は勧告 → 利用停止','⚠ Shortfall → warnings → suspension']]}}
 ];
 const UI={ja:{sub:'特定技能生として入職される方への事前ガイダンス（要点ダイジェスト）',prev:'← 前へ',next:'次へ →',pause:'⏸ 一時停止',play:'▶ 自動再生',more:'詳細マニュアル・英語音声版を開く ↗'},
 en:{sub:'Key-point digest for Specified Skilled Workers joining Hojukai',prev:'← Prev',next:'Next →',pause:'⏸ Pause',play:'▶ Auto-play',more:'Open full manual & English audio ↗'}};
 const $=id=>document.getElementById(id),ACC=['#E08A34','#2E8B76','#D9637A','#E0B23A'],N=GUIDANCE_STEPS.length;
-let L='ja',cur=0,playing=true,sound=true,timer=null,ac=null;
+let L='ja',cur=0,playing=false,sound=true,timer=null,ac=null;
 const P=a=>a[L==='ja'?0:1];
 const chips=(a,w)=>`<div class="chips">${a.map((x,i)=>`<span class="chip pop${w&&i?' w':''}" style="--i:${i+4}">${P(x)}</span>`).join('')}</div>`;
 const numBox=(v,off)=>`<div class="nums">${v.items.map((x,i)=>`<div class="num pop" style="--i:${i};--c:${x[3]}"><small>${P(x[2])}</small><strong>${x[0]}</strong><em>${P(x[1])}</em></div>`).join('')}</div>`;
@@ -156,11 +158,11 @@ japany:v=>`<div class="big pop"><strong>1,300+</strong><span>🎬 ${P(v.a)}</spa
 };
 function render(){const s=GUIDANCE_STEPS[cur],d=s[L],nn=String(cur+1).padStart(2,'0'),u=UI[L];
 document.documentElement.lang=L;$('prog').textContent=nn+' / '+N+' — '+d.t;$('sub').textContent=u.sub;
-$('prev').textContent=u.prev;$('next').textContent=u.next;$('play').textContent=playing?u.pause:u.play;$('more').textContent=u.more;
+$('prev').textContent=u.prev;$('next').textContent=u.next;$('play').textContent=playing?u.pause:u.play;$('more').textContent=u.more;$('more').href='./detail.html#'+s.r;
 $('snd').textContent='♪ 437Hz '+(sound?'ON':'OFF');
 document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
 const st=$('stage');st.style.setProperty('--c',s.c);
-st.innerHTML=`<div class="sh"><span class="stp">STEP ${nn}</span><h2>${d.t}</h2></div><div class="viz">${R[s.type](s.v)}</div><p class="cap">${d.d}</p><div class="bar${playing?'':' off'}"><i></i></div>`;
+st.innerHTML=`<div class="sh"><span class="stp">STEP ${nn}</span><h2>${d.t}</h2><span class="ref">${L==='ja'?'詳細マニュアル 第'+s.n+'章':'Manual §'+s.n}</span></div><div class="viz">${R[s.type](s.v)}</div><p class="cap">${d.d}</p><div class="bar${playing?'':' off'}"><i></i></div>`;
 $('list').innerHTML=GUIDANCE_STEPS.map((x,i)=>`<li data-i="${i}" class="${i===cur?'on':''}" style="--c:${x.c}"><b>STEP ${String(i+1).padStart(2,'0')}</b><strong>${x[L].t}</strong><span>${x[L].k}</span></li>`).join('')}
 function schedule(){clearTimeout(timer);if(playing)timer=setTimeout(()=>go(cur+1),4500)}
 function go(i){cur=(i+N)%N;chime();render();schedule()}
