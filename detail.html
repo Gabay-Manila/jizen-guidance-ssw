@@ -78,10 +78,13 @@ function voices(){const v=speechSynthesis.getVoices().filter(v=>v.lang.startsWit
 vsel.onchange=()=>{voice=vsel.value==='__auto__'?null:speechSynthesis.getVoices().find(v=>v.name===vsel.value)||null};
 if(window.speechSynthesis){voices();speechSynthesis.onvoiceschanged=voices}
 function stop(){speechSynthesis.cancel();if(cur){cur.classList.remove('speaking');cur.innerHTML='<span>🔊</span> Read English';cur=null}toast.classList.remove('visible')}
+/* 読み上げ専用の発音置換（画面の表記は変えない）。聞こえ方を調整する場合は右側の綴りだけ変更 */
+const PRONUNCIATION=[[/JAPANY/g,'Japanee']];
 function speak(sec,btn){
 if(!window.speechSynthesis){alert('お使いのブラウザは音声読み上げに対応していません。\nYour browser does not support speech synthesis.');return}
 if(cur===btn){stop();return}stop();
-const t=[...sec.querySelectorAll('.sec-en,.card-sub,.en')].map(e=>e.innerText.trim().replace(/\s+/g,' ')).filter(Boolean).join('. ').replace(/\.\./g,'.');if(!t)return;
+let t=[...sec.querySelectorAll('.sec-en,.card-sub,.en')].map(e=>e.innerText.trim().replace(/\s+/g,' ')).filter(Boolean).join('. ').replace(/\.\./g,'.');if(!t)return;
+PRONUNCIATION.forEach(([re,to])=>{t=t.replace(re,to)});
 const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate;
 const all=speechSynthesis.getVoices();u.voice=voice||all.find(v=>v.lang==='en-US'&&v.localService)||all.find(v=>v.lang.startsWith('en'))||null;
 u.onstart=()=>{cur=btn;btn.classList.add('speaking');btn.innerHTML='<span>■</span> Stop';$('tts-label').textContent='🔊 '+sec.querySelector('.sec-en').textContent;toast.classList.add('visible')};
