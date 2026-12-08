@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#16323A">
+<link rel="icon" type="image/png" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="事前ガイダンス">
 <title>特定技能生への事前ガイダンス資料 | 社会福祉法人 宝寿会</title>
 <meta name="description" content="宝寿会に特定技能生として入職される方への事前ガイダンス資料（業務内容・賃金・サポート・保険・JAPANY）。">
 <style>
@@ -91,4 +94,5 @@ u.onstart=()=>{cur=btn;btn.classList.add('speaking');btn.innerHTML='<span>■</s
 u.onend=u.onerror=()=>{if(cur===btn)stop()};speechSynthesis.speak(u)}
 document.querySelectorAll('.sec').forEach(sec=>{const b=document.createElement('button');b.className='tts-btn';b.innerHTML='<span>🔊</span> Read English';b.onclick=()=>speak(sec,b);sec.querySelector('.sec-header').appendChild(b)});
 $('tts-stop').onclick=stop;
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
